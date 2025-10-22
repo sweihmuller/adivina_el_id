@@ -44,6 +44,16 @@ class _IngresoScreenState extends State<IngresoScreen> {
               });
             },
           ),
+          BlocBuilder<AdivinaCubit, AdivinaState>(
+            builder: (context, state) {
+              if (intentos.state.counter > 0) {
+                return Text(
+                  "Id Ingresado Incorrecto. Ya ha Intentado: ${intentos.state.counter} veces",
+                );
+              }
+              return SizedBox.shrink();
+            },
+          ),
           Title(
             color: Colors.white,
             child: Text('Ingrese el Id de esa Ciudad'),
