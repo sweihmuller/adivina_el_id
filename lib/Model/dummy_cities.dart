@@ -1,7 +1,7 @@
 final List<Map> cities = [
-  {"City": "Gotham City", "Id": "1"},
-  {"City": "King's Landing", "Id": "2"},
-  {"City": "Raccoon City", "Id": "3"},
-  {"City": "Springfield", "Id": "4"},
-  {"City": "Rosario", "Id": "5"},
+  {"Name": "Gotham City", "Id": "1"},
+  {"Name": "King's Landing", "Id": "2"},
+  {"Name": "Raccoon City", "Id": "3"},
+  {"Name": "Springfield", "Id": "4"},
+  {"Name": "Rosario", "Id": "5"},
 ];
