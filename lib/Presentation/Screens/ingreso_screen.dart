@@ -1,5 +1,6 @@
 import 'package:adivina_el_id/Model/dummy_cities.dart';
 import 'package:adivina_el_id/Presentation/blocs/cubit/adivina_cubit.dart';
+import 'package:adivina_el_id/Presentation/screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -44,15 +45,29 @@ class _IngresoScreenState extends State<IngresoScreen> {
               });
             },
           ),
-          BlocBuilder<AdivinaCubit, AdivinaState>(
-            builder: (context, state) {
-              if (intentos.state.counter > 0) {
-                return Text(
-                  "Id Ingresado Incorrecto. Ya ha Intentado: ${intentos.state.counter} veces",
+          BlocListener<AdivinaCubit, AdivinaState>(
+            listener: (context, state) {
+              if (intentos.state.pudoAcertar) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const ExitoScreen(),
+                  ),
                 );
               }
-              return SizedBox.shrink();
             },
+            child: BlocBuilder<AdivinaCubit, AdivinaState>(
+              builder: (context, state) {
+                if (intentos.state.counter > 0 &&
+                    !intentos.state.pudoAcertar) {
+                  return Text(
+                    "Id Ingresado Incorrecto. Ya ha Intentado: ${intentos.state.counter} veces",
+                  );
+                }
+                return SizedBox.shrink();
+              },
+            ),
           ),
           Title(
             color: Colors.white,
@@ -71,6 +86,8 @@ class _IngresoScreenState extends State<IngresoScreen> {
                         numberSelected.text;
                     if (selectedCity != numberValue) {
                       intentos.increaseByFailedTries();
+                    } else {
+                      intentos.pudoAcertar();
                     }
                   },
                   child: Text('Adivinar'),

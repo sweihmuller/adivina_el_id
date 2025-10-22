@@ -8,4 +8,8 @@ class AdivinaCubit extends Cubit<AdivinaState> {
   void increaseByFailedTries() {
     emit(state.copyWith(counter: state.counter + 1));
   }
+
+  void pudoAcertar() {
+    emit(state.copyWith(pudoAcertar: true));
+  }
 }
