@@ -5,6 +5,16 @@ class ExitoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Column(
+      children: [
+        Text('Acertaste!'),
+        Image(
+          image: NetworkImage(
+            'https://www.vhv.rs/dpng/d/388-3887616_imagen-pulgar-arriba-png-png-download-thumbs-up.png',
+          ),
+        ),
+        Text('Has acertado luego de x intentos.'),
+      ],
+    );
   }
 }
