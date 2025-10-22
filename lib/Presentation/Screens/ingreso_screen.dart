@@ -51,8 +51,9 @@ class _IngresoScreenState extends State<IngresoScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        const ExitoScreen(),
+                    builder: (context) => ExitoScreen(
+                      intentos: intentos.state.counter,
+                    ),
                   ),
                 );
               }
