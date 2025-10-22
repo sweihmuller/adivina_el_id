@@ -10,6 +10,10 @@ class IngresoScreen extends StatefulWidget {
 }
 
 class _IngresoScreenState extends State<IngresoScreen> {
+  final GlobalKey<FormState> _formKey =
+      GlobalKey<FormState>();
+  final TextEditingController numberSelected =
+      TextEditingController();
   String? selectedCity;
   @override
   void initState() {
@@ -45,10 +49,14 @@ class _IngresoScreenState extends State<IngresoScreen> {
             child: Column(
               children: [
                 TextField(
+                  controller: numberSelected,
                   keyboardType: TextInputType.number,
                 ),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    String numberValue =
+                        numberSelected.text;
+                  },
                   child: Text('Adivinar'),
                 ),
               ],
