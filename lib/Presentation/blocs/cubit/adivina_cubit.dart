@@ -5,7 +5,7 @@ part 'adivina_state.dart';
 class AdivinaCubit extends Cubit<AdivinaState> {
   AdivinaCubit() : super(AdivinaState(counter: 0));
 
-  void increaseByFailedTrys() {
+  void increaseByFailedTries() {
     emit(state.copyWith(counter: state.counter + 1));
   }
 }

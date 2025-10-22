@@ -1,5 +1,7 @@
 import 'package:adivina_el_id/Model/dummy_cities.dart';
+import 'package:adivina_el_id/Presentation/blocs/cubit/adivina_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class IngresoScreen extends StatefulWidget {
   const IngresoScreen({super.key});
@@ -23,6 +25,7 @@ class _IngresoScreenState extends State<IngresoScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final intentos = context.read<AdivinaCubit>();
     return Scaffold(
       appBar: AppBar(title: Text('Descubre el ID')),
       body: Column(
@@ -56,6 +59,9 @@ class _IngresoScreenState extends State<IngresoScreen> {
                   onPressed: () {
                     String numberValue =
                         numberSelected.text;
+                    if (selectedCity != numberValue) {
+                      intentos.increaseByFailedTries();
+                    }
                   },
                   child: Text('Adivinar'),
                 ),
