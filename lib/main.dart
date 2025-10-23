@@ -1,5 +1,6 @@
 import 'package:adivina_el_id/Presentation/Screens/inicio_screen.dart';
-import 'package:adivina_el_id/Presentation/blocs/cubit/adivina_cubit.dart';
+import 'package:adivina_el_id/Presentation/Screens/mi_scaffold_screen.dart';
+import 'package:adivina_el_id/Presentation/blocs/adivina_bloc/adivina_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -22,8 +23,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      home: InicioScreen(),
+      title: 'Adivinar el ID',
+      home: MiScaffoldScreen(
+        body: InicioScreen(),
+        title: 'Adivina el ID',
+      ),
     );
   }
 }
