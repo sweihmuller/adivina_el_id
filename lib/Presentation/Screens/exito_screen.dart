@@ -19,6 +19,14 @@ class ExitoScreen extends StatelessWidget {
             Text(
               'Has acertado luego de $intentos intentos.',
             ),
+            IconButton.filled(
+              onPressed: () {
+                Navigator.of(
+                  context,
+                ).popUntil((route) => route.isFirst);
+              },
+              icon: Icon(Icons.home_filled),
+            ),
           ],
         ),
       ),
