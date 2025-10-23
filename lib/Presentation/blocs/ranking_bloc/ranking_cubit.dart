@@ -10,7 +10,7 @@ class RankingCubit extends Cubit<RankingState> {
   }
 
   bool existeNombre() {
-    if (state.nombre.isEmpty) {
+    if (state.nombre.trim() == "") {
       return false;
     }
     return true;

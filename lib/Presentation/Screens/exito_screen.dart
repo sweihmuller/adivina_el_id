@@ -1,15 +1,45 @@
 import 'package:adivina_el_id/Presentation/Screens/mi_scaffold_screen.dart';
 import 'package:adivina_el_id/Presentation/blocs/adivina_bloc/adivina_cubit.dart';
+import 'package:adivina_el_id/Presentation/blocs/go_back_bloc/go_back_bloc_cubit.dart';
+import 'package:back_button_interceptor/back_button_interceptor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ExitoScreen extends StatelessWidget {
+class ExitoScreen extends StatefulWidget {
   const ExitoScreen({super.key, required this.intentos});
 
   final AdivinaCubit intentos;
 
   @override
+  State<ExitoScreen> createState() => _ExitoScreenState();
+}
+
+class _ExitoScreenState extends State<ExitoScreen> {
+  @override
+  void initState() {
+    super.initState();
+    BackButtonInterceptor.add(_backPressed);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    BackButtonInterceptor.remove(_backPressed);
+  }
+
+  bool _backPressed(
+    bool stopDefaultButtonEvent,
+    RouteInfo info,
+  ) {
+    final goBackCubit = context.read<GoBackBlocCubit>();
+    goBackCubit.restartGame(context);
+    return true;
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final goBackCubit = context.read<GoBackBlocCubit>();
+    final intentosCubit = context.watch<AdivinaCubit>();
     return MiScaffoldScreen(
       title: 'Descubre el ID',
       backButton: true,
@@ -24,18 +54,26 @@ class ExitoScreen extends StatelessWidget {
             ),
             BlocBuilder<AdivinaCubit, AdivinaState>(
               builder: (context, state) {
-                if (intentos.state.counter > 1) {
+                if (widget.intentos.state.counter > 1) {
                   return Text(
-                    'Has acertado luego de ${intentos.state.counter} intentos.',
+                    'Has acertado luego de ${widget.intentos.state.counter} intentos.',
                   );
                 }
-                if (intentos.state.counter == 1) {
+                if (widget.intentos.state.counter == 1) {
                   return Text(
-                    'Has acertado luego de ${intentos.state.counter} intento.',
+                    'Has acertado luego de ${widget.intentos.state.counter} intento.',
                   );
                 }
                 return Text('Has en el primer intento');
               },
+            ),
+            ElevatedButton(
+              onPressed: () {
+                print(intentosCubit.state.counter);
+                goBackCubit.restartGame(context);
+                intentosCubit.reset();
+              },
+              child: Text('Volver a intentarlo'),
             ),
           ],
         ),

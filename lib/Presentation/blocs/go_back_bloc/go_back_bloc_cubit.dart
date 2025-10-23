@@ -11,4 +11,8 @@ class GoBackBlocCubit extends Cubit<GoBackBlocState> {
       context,
     ).popUntil((route) => route.isFirst);
   }
+
+  void restartGame(BuildContext context) {
+    Navigator.of(context).pop();
+  }
 }
