@@ -12,4 +12,8 @@ class AdivinaCubit extends Cubit<AdivinaState> {
   void pudoAcertar() {
     emit(state.copyWith(pudoAcertar: true));
   }
+
+  void reset() {
+    emit(state.copyWith(counter: 0, pudoAcertar: false));
+  }
 }
