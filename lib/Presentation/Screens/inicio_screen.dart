@@ -1,5 +1,7 @@
-import 'package:adivina_el_id/Presentation/screens.dart';
+import 'package:adivina_el_id/Presentation/Screens/nuevo_jugador_screen.dart';
+import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class InicioScreen extends StatelessWidget {
   const InicioScreen({super.key});
@@ -12,12 +14,25 @@ class InicioScreen extends StatelessWidget {
           Text('Bienvenido'),
           ElevatedButton(
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => IngresoScreen(),
-                ),
-              );
+              final hayNombre = context
+                  .read<RankingCubit>();
+              if (!hayNombre.existeNombre()) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (builder) =>
+                        NuevoJugadorScreen(),
+                  ),
+                );
+              } else {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (builder) =>
+                        NuevoJugadorScreen(),
+                  ),
+                );
+              }
             },
             child: Text('Iniciar juego'),
           ),
