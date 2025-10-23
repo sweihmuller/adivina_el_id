@@ -25,8 +25,9 @@ class _IngresoScreenState extends State<IngresoScreen> {
   @override
   Widget build(BuildContext context) {
     final intentos = context.read<AdivinaCubit>();
-    return Scaffold(
-      appBar: AppBar(title: Text('Descubre el ID')),
+    return MiScaffoldScreen(
+      title: 'Descubre el ID',
+      backButton: true,
       body: Column(
         children: [
           DropdownButton(

@@ -23,8 +23,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Adivinar el ID',
       home: MiScaffoldScreen(
+        backButton: false,
         body: InicioScreen(),
         title: 'Adivina el ID',
       ),
