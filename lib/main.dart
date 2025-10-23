@@ -1,6 +1,7 @@
 import 'package:adivina_el_id/Presentation/Screens/inicio_screen.dart';
 import 'package:adivina_el_id/Presentation/Screens/mi_scaffold_screen.dart';
 import 'package:adivina_el_id/Presentation/blocs/adivina_bloc/adivina_cubit.dart';
+import 'package:adivina_el_id/Presentation/blocs/go_back_bloc/go_back_bloc_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -8,7 +9,8 @@ void main() {
   runApp(
     MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => AdivinaCubit()),
+        BlocProvider(create: (_) => AdivinaCubit()),
+        BlocProvider(create: (_) => GoBackBlocCubit()),
       ],
       child: const MyApp(),
     ),
