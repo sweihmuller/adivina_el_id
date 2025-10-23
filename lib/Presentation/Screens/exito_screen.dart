@@ -37,15 +37,6 @@ class ExitoScreen extends StatelessWidget {
                 return Text('Has en el primer intento');
               },
             ),
-            IconButton.filled(
-              onPressed: () {
-                Navigator.of(
-                  context,
-                ).popUntil((route) => route.isFirst);
-                intentos.reset();
-              },
-              icon: Icon(Icons.home_filled),
-            ),
           ],
         ),
       ),
