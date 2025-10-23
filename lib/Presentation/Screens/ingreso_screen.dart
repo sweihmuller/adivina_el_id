@@ -13,8 +13,6 @@ class IngresoScreen extends StatefulWidget {
 }
 
 class _IngresoScreenState extends State<IngresoScreen> {
-  final GlobalKey<FormState> _formKey =
-      GlobalKey<FormState>();
   final TextEditingController numberSelected =
       TextEditingController();
   String? selectedCity;
