@@ -2,6 +2,7 @@ import 'package:adivina_el_id/Model/dummy_cities.dart';
 import 'package:adivina_el_id/Presentation/blocs/bloc.dart';
 import 'package:adivina_el_id/Presentation/screens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class IngresoScreen extends StatefulWidget {
@@ -24,6 +25,8 @@ class _IngresoScreenState extends State<IngresoScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final GlobalKey<FormState> globalKey =
+        GlobalKey<FormState>();
     final intentos = context.read<AdivinaCubit>();
     final ranking = context.read<RankingCubit>();
     final cities = context
@@ -34,7 +37,6 @@ class _IngresoScreenState extends State<IngresoScreen> {
       backButton: true,
       body: BlocBuilder<TraerDatosCubit, TraerDatosState>(
         builder: (context, state) {
-          print(state.listaCiudades);
           return Column(
             children: [
               DropdownButton(
@@ -80,28 +82,49 @@ class _IngresoScreenState extends State<IngresoScreen> {
                 child: Text('Ingrese el Id de esa Ciudad'),
               ),
               Form(
+                key: globalKey,
                 child: Column(
                   children: [
-                    TextField(
+                    TextFormField(
                       controller: numberSelected,
+                      decoration: InputDecoration(
+                        label: Text('Ingrese su nombre'),
+                        border: OutlineInputBorder(),
+                      ),
                       keyboardType: TextInputType.number,
+                      inputFormatters: [
+                        FilteringTextInputFormatter
+                            .digitsOnly,
+                      ],
+                      validator: (value) {
+                        if (value == null ||
+                            value.isEmpty) {
+                          return 'El campo no puede estar vacío';
+                        }
+                        return null;
+                      },
                     ),
                     ElevatedButton(
                       onPressed: () {
-                        String numberValue =
-                            numberSelected.text;
-                        if (selectedCity != numberValue) {
-                          intentos.increaseByFailedTries();
-                        } else {
-                          intentos.pudoAcertar();
-                          ranking.ingresarPuntuacion(
-                            intentos.state.counter,
-                          );
-                          ranking.armarRanking(
-                            intentos.state.counter,
-                          );
+                        if (globalKey.currentState!
+                            .validate()) {
+                          String numberValue =
+                              numberSelected.text;
+                          if (selectedCity != numberValue) {
+                            intentos
+                                .increaseByFailedTries();
+                          } else {
+                            intentos.pudoAcertar();
+                            ranking.ingresarPuntuacion(
+                              intentos.state.counter,
+                            );
+                            ranking.armarRanking(
+                              intentos.state.counter,
+                            );
+                          }
                         }
                       },
+
                       child: Text('Adivinar'),
                     ),
                   ],

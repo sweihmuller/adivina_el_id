@@ -25,16 +25,31 @@ class _NuevoJugadorScreenState
         key: globalKey,
         child: Column(
           children: [
-            TextField(controller: nameSelected),
+            SizedBox(height: 10),
+            TextFormField(
+              controller: nameSelected,
+              decoration: InputDecoration(
+                label: Text('Ingrese su nombre'),
+                border: OutlineInputBorder(),
+              ),
+              validator: (value) {
+                if (value!.isEmpty || value.trim() == "") {
+                  return 'Debe ingresar su nombre o apodo';
+                }
+                return null;
+              },
+            ),
             ElevatedButton(
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (builder) => IngresoScreen(),
-                  ),
-                );
-                nombre.nombreElegido(nameSelected.text);
+                if (globalKey.currentState!.validate()) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (builder) => IngresoScreen(),
+                    ),
+                  );
+                  nombre.nombreElegido(nameSelected.text);
+                }
               },
               child: Text('Jugar'),
             ),

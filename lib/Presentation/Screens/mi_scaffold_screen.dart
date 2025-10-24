@@ -50,7 +50,16 @@ class _MiScaffoldScreenState
     final intentosCubit = context.watch<AdivinaCubit>();
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.title),
+        title: Center(
+          child: Text(
+            widget.title,
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 36,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
         leading: widget.backButton
             ? IconButton(
                 onPressed: () {

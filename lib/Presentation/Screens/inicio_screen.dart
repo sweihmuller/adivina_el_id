@@ -36,29 +36,37 @@ class InicioScreen extends StatelessWidget {
             },
             child: Text('Iniciar juego'),
           ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (builder) =>
-                      MejoresPuntuacionesScreen(),
+          Center(
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (builder) =>
+                            MejoresPuntuacionesScreen(),
+                      ),
+                    );
+                  },
+                  child: Text('Ver mejores puntuaciones'),
                 ),
-              );
-            },
-            child: Text('Ver mejores puntuaciones'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (builder) =>
-                      PeoresPuntuacionesScreen(),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (builder) =>
+                            PeoresPuntuacionesScreen(),
+                      ),
+                    );
+                  },
+                  child: Text('Ver peores puntuaciones'),
                 ),
-              );
-            },
-            child: Text('Ver peores puntuaciones'),
+              ],
+            ),
           ),
           BlocBuilder<RankingCubit, RankingState>(
             builder: (context, state) {
