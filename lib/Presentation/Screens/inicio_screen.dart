@@ -11,6 +11,7 @@ class InicioScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final nombre = context.read<RankingCubit>();
     return Scaffold(
       body: Column(
         children: [
@@ -61,6 +62,25 @@ class InicioScreen extends StatelessWidget {
               );
             },
             child: Text('Ver peores puntuaciones'),
+          ),
+          BlocBuilder<RankingCubit, RankingState>(
+            builder: (context, state) {
+              if (nombre.existeNombre()) {
+                return ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (builder) =>
+                            NuevoJugadorScreen(),
+                      ),
+                    );
+                  },
+                  child: Text('Cambiar nombre'),
+                );
+              }
+              return SizedBox.shrink();
+            },
           ),
         ],
       ),
