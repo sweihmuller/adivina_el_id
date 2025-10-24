@@ -21,4 +21,20 @@ class RankingCubit extends Cubit<RankingState> {
       ..add(nuevaPuntuacion);
     emit(state.copyWith(puntuacion: nuevaLista));
   }
+
+  void armarRanking(List<int> puntuacion) {
+    puntuacion.sort();
+    final List<int> mejorPuntuacionLista = puntuacion
+        .sublist(0, puntuacion.length.clamp(0, 5));
+    final List<int> peorPuntuacionLista = puntuacion
+        .sublist(
+          puntuacion.length - puntuacion.length.clamp(0, 5),
+        );
+    emit(
+      state.copyWith(
+        mejorPuntuacion: mejorPuntuacionLista,
+        peorPuntuacion: peorPuntuacionLista,
+      ),
+    );
+  }
 }
