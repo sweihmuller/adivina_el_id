@@ -11,7 +11,7 @@ class MejoresPuntuacionesScreen extends StatelessWidget {
     final ranking = context.read<RankingCubit>();
     return MiScaffoldScreen(
       title: 'Adivinar el ID',
-      backButton: true,
+      backButton: false,
       body: BlocBuilder<RankingCubit, RankingState>(
         builder: (context, state) {
           if (ranking.state.mejorPuntuacion.isEmpty) {
