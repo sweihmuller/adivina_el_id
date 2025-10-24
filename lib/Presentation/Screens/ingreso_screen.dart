@@ -1,6 +1,7 @@
 import 'package:adivina_el_id/Model/dummy_cities.dart';
 import 'package:adivina_el_id/Presentation/blocs/adivina_bloc/adivina_cubit.dart';
 import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
+import 'package:adivina_el_id/Presentation/blocs/traer_datos/traer_datos_cubit.dart';
 import 'package:adivina_el_id/Presentation/screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,82 +28,90 @@ class _IngresoScreenState extends State<IngresoScreen> {
   Widget build(BuildContext context) {
     final intentos = context.read<AdivinaCubit>();
     final ranking = context.read<RankingCubit>();
+    final cities = context
+        .read<TraerDatosCubit>()
+        .cargarDatos();
     return MiScaffoldScreen(
       title: 'Descubre el ID',
       backButton: true,
-      body: Column(
-        children: [
-          DropdownButton(
-            value: selectedCity,
-            items: cities.map((city) {
-              return DropdownMenuItem<String>(
-                value: city['Id'],
-                child: Text(city['Name']),
-              );
-            }).toList(),
-            onChanged: (value) {
-              setState(() {
-                selectedCity = value.toString();
-              });
-            },
-          ),
-          BlocListener<AdivinaCubit, AdivinaState>(
-            listener: (context, state) {
-              if (intentos.state.pudoAcertar) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) =>
-                        ExitoScreen(intentos: intentos),
-                  ),
-                );
-              }
-            },
-            child: BlocBuilder<AdivinaCubit, AdivinaState>(
-              builder: (context, state) {
-                if (intentos.state.counter > 0 &&
-                    !intentos.state.pudoAcertar) {
-                  return Text(
-                    "Id Ingresado Incorrecto. Ya ha Intentado: ${intentos.state.counter} veces",
+      body: BlocBuilder<TraerDatosCubit, TraerDatosState>(
+        builder: (context, state) {
+          print(state.listaCiudades);
+          return Column(
+            children: [
+              DropdownButton(
+                value: selectedCity,
+                items: state.listaCiudades.map((city) {
+                  return DropdownMenuItem<String>(
+                    value: city['Id'],
+                    child: Text(city['Name']),
                   );
-                }
-                return SizedBox.shrink();
-              },
-            ),
-          ),
-          Title(
-            color: Colors.white,
-            child: Text('Ingrese el Id de esa Ciudad'),
-          ),
-          Form(
-            child: Column(
-              children: [
-                TextField(
-                  controller: numberSelected,
-                  keyboardType: TextInputType.number,
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    String numberValue =
-                        numberSelected.text;
-                    if (selectedCity != numberValue) {
-                      intentos.increaseByFailedTries();
-                    } else {
-                      intentos.pudoAcertar();
-                      ranking.ingresarPuntuacion(
-                        intentos.state.counter,
-                      );
-                      ranking.armarRanking(
-                        intentos.state.counter,
+                }).toList(),
+                onChanged: (value) {
+                  setState(() {
+                    selectedCity = value.toString();
+                  });
+                },
+              ),
+              BlocListener<AdivinaCubit, AdivinaState>(
+                listener: (context, state) {
+                  if (intentos.state.pudoAcertar) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            ExitoScreen(intentos: intentos),
+                      ),
+                    );
+                  }
+                },
+                child: BlocBuilder<AdivinaCubit, AdivinaState>(
+                  builder: (context, state) {
+                    if (intentos.state.counter > 0 &&
+                        !intentos.state.pudoAcertar) {
+                      return Text(
+                        "Id Ingresado Incorrecto. Ya ha Intentado: ${intentos.state.counter} veces",
                       );
                     }
+                    return SizedBox.shrink();
                   },
-                  child: Text('Adivinar'),
                 ),
-              ],
-            ),
-          ),
-        ],
+              ),
+              Title(
+                color: Colors.white,
+                child: Text('Ingrese el Id de esa Ciudad'),
+              ),
+              Form(
+                child: Column(
+                  children: [
+                    TextField(
+                      controller: numberSelected,
+                      keyboardType: TextInputType.number,
+                    ),
+                    ElevatedButton(
+                      onPressed: () {
+                        String numberValue =
+                            numberSelected.text;
+                        if (selectedCity != numberValue) {
+                          intentos.increaseByFailedTries();
+                        } else {
+                          intentos.pudoAcertar();
+                          ranking.ingresarPuntuacion(
+                            intentos.state.counter,
+                          );
+                          ranking.armarRanking(
+                            intentos.state.counter,
+                          );
+                        }
+                      },
+                      child: Text('Adivinar'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

@@ -4,11 +4,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'traer_datos_state.dart';
 
 class TraerDatosCubit extends Cubit<TraerDatosState> {
-  TraerDatosCubit(Service service)
+  final Service service;
+  TraerDatosCubit(this.service)
     : super(TraerDatosState(listaCiudades: []));
 
   Future<void> cargarDatos() async {
-    final datosCiudad = await Service().getCiudades(false);
+    final datosCiudad = await service.getCiudades(true);
     emit(TraerDatosState(listaCiudades: datosCiudad));
   }
 }

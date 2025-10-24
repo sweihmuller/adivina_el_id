@@ -5,11 +5,11 @@ import 'package:http/http.dart' as http;
 
 class Service {
   Future<List> getCiudades(bool mockUpEnable) async {
-    if (!mockUpEnable) {
-      return cities;
+    if (mockUpEnable) {
+      return cities.toList();
     } else {
       final response = await http.get(
-        Uri.parse("192.168.47.47/api/getciudades."),
+        Uri.parse("http://192.168.47.47/api/getciudades."),
       );
       return json.decode(response.body);
     }
