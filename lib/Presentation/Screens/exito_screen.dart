@@ -1,6 +1,7 @@
 import 'package:adivina_el_id/Presentation/Screens/mi_scaffold_screen.dart';
 import 'package:adivina_el_id/Presentation/blocs/adivina_bloc/adivina_cubit.dart';
 import 'package:adivina_el_id/Presentation/blocs/go_back_bloc/go_back_bloc_cubit.dart';
+import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
 import 'package:back_button_interceptor/back_button_interceptor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,6 +41,7 @@ class _ExitoScreenState extends State<ExitoScreen> {
   Widget build(BuildContext context) {
     final goBackCubit = context.read<GoBackBlocCubit>();
     final intentosCubit = context.watch<AdivinaCubit>();
+    final ranking = context.watch<RankingCubit>();
     return MiScaffoldScreen(
       title: 'Descubre el ID',
       backButton: true,
@@ -73,6 +75,61 @@ class _ExitoScreenState extends State<ExitoScreen> {
                 intentosCubit.reset();
               },
               child: Text('Volver a intentarlo'),
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      const Text('Mejores puntuaciones'),
+                      SizedBox(
+                        child: ListView.builder(
+                          itemCount: ranking
+                              .state
+                              .mejorPuntuacion
+                              .length,
+                          itemBuilder: (context, index) {
+                            return ListTile(
+                              title: Text(
+                                ranking
+                                    .state
+                                    .mejorPuntuacion[index]
+                                    .toString(),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      const Text(' Peores puntuaciones'),
+                      SizedBox(
+                        child: ListView.builder(
+                          itemCount: ranking
+                              .state
+                              .peorPuntuacion
+                              .length,
+                          itemBuilder: (context, index) {
+                            return ListTile(
+                              title: Text(
+                                ranking
+                                    .state
+                                    .peorPuntuacion[index]
+                                    .toString(),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ],
         ),

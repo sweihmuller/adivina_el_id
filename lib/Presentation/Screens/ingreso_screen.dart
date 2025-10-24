@@ -92,6 +92,9 @@ class _IngresoScreenState extends State<IngresoScreen> {
                       ranking.ingresarPuntuacion(
                         intentos.state.counter,
                       );
+                      ranking.armarRanking(
+                        intentos.state.counter,
+                      );
                     }
                   },
                   child: Text('Adivinar'),

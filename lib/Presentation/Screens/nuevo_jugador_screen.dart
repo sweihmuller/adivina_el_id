@@ -15,14 +15,14 @@ class _NuevoJugadorScreenState
     extends State<NuevoJugadorScreen> {
   @override
   Widget build(BuildContext context) {
-    final GlobalKey<FormState> _globalKey =
+    final GlobalKey<FormState> globalKey =
         GlobalKey<FormState>();
     final TextEditingController nameSelected =
         TextEditingController();
     final nombre = context.read<RankingCubit>();
     return MiScaffoldScreen(
       body: Form(
-        key: _globalKey,
+        key: globalKey,
         child: Column(
           children: [
             TextField(controller: nameSelected),
