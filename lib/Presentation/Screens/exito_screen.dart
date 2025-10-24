@@ -1,9 +1,7 @@
-import 'package:adivina_el_id/Presentation/Screens/mejores_puntuaciones_screen.dart';
-import 'package:adivina_el_id/Presentation/Screens/mi_scaffold_screen.dart';
-import 'package:adivina_el_id/Presentation/Screens/peores_puntuaciones_screen.dart';
 import 'package:adivina_el_id/Presentation/blocs/adivina_bloc/adivina_cubit.dart';
 import 'package:adivina_el_id/Presentation/blocs/go_back_bloc/go_back_bloc_cubit.dart';
 import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
+import 'package:adivina_el_id/Presentation/screens.dart';
 import 'package:back_button_interceptor/back_button_interceptor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

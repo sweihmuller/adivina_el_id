@@ -1,6 +1,3 @@
-import 'package:adivina_el_id/Presentation/Screens/mejores_puntuaciones_screen.dart';
-import 'package:adivina_el_id/Presentation/Screens/nuevo_jugador_screen.dart';
-import 'package:adivina_el_id/Presentation/Screens/peores_puntuaciones_screen.dart';
 import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
 import 'package:adivina_el_id/Presentation/screens.dart';
 import 'package:flutter/material.dart';
