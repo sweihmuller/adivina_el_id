@@ -90,12 +90,17 @@ class _ExitoScreenState extends State<ExitoScreen> {
                               .mejorPuntuacion
                               .length,
                           itemBuilder: (context, index) {
-                            return ListTile(
-                              title: Text(
-                                ranking
-                                    .state
-                                    .mejorPuntuacion[index]
-                                    .toString(),
+                            return Container(
+                              child: ListTile(
+                                title: Text(
+                                  ranking
+                                      .state
+                                      .mejorPuntuacion[index]
+                                      .toString(),
+                                ),
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.green,
                               ),
                             );
                           },
@@ -115,12 +120,17 @@ class _ExitoScreenState extends State<ExitoScreen> {
                               .peorPuntuacion
                               .length,
                           itemBuilder: (context, index) {
-                            return ListTile(
-                              title: Text(
-                                ranking
-                                    .state
-                                    .peorPuntuacion[index]
-                                    .toString(),
+                            return Container(
+                              child: ListTile(
+                                title: Text(
+                                  ranking
+                                      .state
+                                      .peorPuntuacion[index]
+                                      .toString(),
+                                ),
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.orange,
                               ),
                             );
                           },
