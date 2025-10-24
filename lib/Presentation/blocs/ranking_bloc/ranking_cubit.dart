@@ -22,19 +22,34 @@ class RankingCubit extends Cubit<RankingState> {
     emit(state.copyWith(puntuacion: nuevaLista));
   }
 
-  void armarRanking(List<int> puntuacion) {
-    puntuacion.sort();
-    final List<int> mejorPuntuacionLista = puntuacion
-        .sublist(0, puntuacion.length.clamp(0, 5));
-    final List<int> peorPuntuacionLista = puntuacion
-        .sublist(
-          puntuacion.length - puntuacion.length.clamp(0, 5),
-        );
-    emit(
-      state.copyWith(
-        mejorPuntuacion: mejorPuntuacionLista,
-        peorPuntuacion: peorPuntuacionLista,
-      ),
-    );
+  void armarRanking(int puntuacion) {
+    int referencia = 0;
+    if (state.puntuacion.length == 1) {
+      referencia = puntuacion;
+      final nuevaLista = List<int>.from(
+        state.mejorPuntuacion,
+      )..add(puntuacion);
+      emit(state.copyWith(mejorPuntuacion: nuevaLista));
+      state.mejorPuntuacion.sort();
+    } else if (state.mejorPuntuacion.last > puntuacion) {
+      if (state.mejorPuntuacion.length > 4) {
+        state.mejorPuntuacion.removeLast();
+      }
+      final nuevaLista = List<int>.from(
+        state.mejorPuntuacion,
+      )..add(puntuacion);
+      emit(state.copyWith(mejorPuntuacion: nuevaLista));
+      state.mejorPuntuacion.sort();
+    } else if (puntuacion > referencia ||
+        state.peorPuntuacion.isNotEmpty) {
+      if (state.peorPuntuacion.length > 4) {
+        state.peorPuntuacion.removeAt(0);
+      }
+      final nuevaLista = List<int>.from(
+        state.peorPuntuacion,
+      )..add(puntuacion);
+      emit(state.copyWith(peorPuntuacion: nuevaLista));
+      state.peorPuntuacion.sort();
+    }
   }
 }
