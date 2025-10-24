@@ -84,13 +84,14 @@ class _ExitoScreenState extends State<ExitoScreen> {
                     children: [
                       const Text('Mejores puntuaciones'),
                       SizedBox(
+                        height: 200,
                         child: ListView.builder(
                           itemCount: ranking
                               .state
                               .mejorPuntuacion
                               .length,
                           itemBuilder: (context, index) {
-                            return Container(
+                            return Card(
                               child: ListTile(
                                 title: Text(
                                   ranking
@@ -99,9 +100,7 @@ class _ExitoScreenState extends State<ExitoScreen> {
                                       .toString(),
                                 ),
                               ),
-                              decoration: BoxDecoration(
-                                color: Colors.green,
-                              ),
+                              color: Colors.green,
                             );
                           },
                         ),
@@ -114,13 +113,14 @@ class _ExitoScreenState extends State<ExitoScreen> {
                     children: [
                       const Text(' Peores puntuaciones'),
                       SizedBox(
+                        height: 200,
                         child: ListView.builder(
                           itemCount: ranking
                               .state
                               .peorPuntuacion
                               .length,
                           itemBuilder: (context, index) {
-                            return Container(
+                            return Card(
                               child: ListTile(
                                 title: Text(
                                   ranking
@@ -129,9 +129,7 @@ class _ExitoScreenState extends State<ExitoScreen> {
                                       .toString(),
                                 ),
                               ),
-                              decoration: BoxDecoration(
-                                color: Colors.orange,
-                              ),
+                              color: Colors.orange,
                             );
                           },
                         ),
