@@ -1,5 +1,6 @@
 import 'package:adivina_el_id/Presentation/Screens/mejores_puntuaciones_screen.dart';
 import 'package:adivina_el_id/Presentation/Screens/nuevo_jugador_screen.dart';
+import 'package:adivina_el_id/Presentation/Screens/peores_puntuaciones_screen.dart';
 import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
 import 'package:adivina_el_id/Presentation/screens.dart';
 import 'package:flutter/material.dart';
@@ -50,7 +51,15 @@ class InicioScreen extends StatelessWidget {
             child: Text('Ver mejores puntuaciones'),
           ),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (builder) =>
+                      PeoresPuntuacionesScreen(),
+                ),
+              );
+            },
             child: Text('Ver peores puntuaciones'),
           ),
         ],
