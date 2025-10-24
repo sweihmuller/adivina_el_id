@@ -12,18 +12,29 @@ class MejoresPuntuacionesScreen extends StatelessWidget {
     return MiScaffoldScreen(
       title: 'Adivinar el ID',
       backButton: true,
-      body: ListView.builder(
-        itemCount: ranking.state.mejorPuntuacion.length,
-        itemBuilder: (context, index) {
-          return Container(
-            child: ListTile(
-              title: Text(
-                ranking.state.mejorPuntuacion[index]
-                    .toString(),
-              ),
-            ),
-            decoration: BoxDecoration(color: Colors.green),
-          );
+      body: BlocBuilder<RankingCubit, RankingState>(
+        builder: (context, state) {
+          if (ranking.state.mejorPuntuacion.isEmpty) {
+            return Text('No hay puntuaciones hechas');
+          } else {
+            return ListView.builder(
+              itemCount:
+                  ranking.state.mejorPuntuacion.length,
+              itemBuilder: (context, index) {
+                return Container(
+                  child: ListTile(
+                    title: Text(
+                      ranking.state.mejorPuntuacion[index]
+                          .toString(),
+                    ),
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.green,
+                  ),
+                );
+              },
+            );
+          }
         },
       ),
     );

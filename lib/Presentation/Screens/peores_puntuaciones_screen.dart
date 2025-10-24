@@ -12,18 +12,29 @@ class PeoresPuntuacionesScreen extends StatelessWidget {
     return MiScaffoldScreen(
       title: 'Adivinar el ID',
       backButton: true,
-      body: ListView.builder(
-        itemCount: ranking.state.mejorPuntuacion.length,
-        itemBuilder: (context, index) {
-          return Container(
-            child: ListTile(
-              title: Text(
-                ranking.state.peorPuntuacion[index]
-                    .toString(),
-              ),
-            ),
-            decoration: BoxDecoration(color: Colors.orange),
-          );
+      body: BlocBuilder<RankingCubit, RankingState>(
+        builder: (context, state) {
+          if (ranking.state.peorPuntuacion.isEmpty) {
+            return Text('No hay puntuaciones hechas');
+          } else {
+            return ListView.builder(
+              itemCount:
+                  ranking.state.peorPuntuacion.length,
+              itemBuilder: (context, index) {
+                return Container(
+                  child: ListTile(
+                    title: Text(
+                      ranking.state.peorPuntuacion[index]
+                          .toString(),
+                    ),
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.green,
+                  ),
+                );
+              },
+            );
+          }
         },
       ),
     );
