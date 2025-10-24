@@ -29,7 +29,7 @@ class PeoresPuntuacionesScreen extends StatelessWidget {
                     ),
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.green,
+                    color: Colors.orange,
                   ),
                 );
               },
