@@ -15,4 +15,10 @@ class RankingCubit extends Cubit<RankingState> {
     }
     return true;
   }
+
+  void ingresarPuntuacion(int nuevaPuntuacion) {
+    final nuevaLista = List<int>.from(state.puntuacion)
+      ..add(nuevaPuntuacion);
+    emit(state.copyWith(puntuacion: nuevaLista));
+  }
 }

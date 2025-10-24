@@ -1,5 +1,6 @@
 import 'package:adivina_el_id/Model/dummy_cities.dart';
 import 'package:adivina_el_id/Presentation/blocs/adivina_bloc/adivina_cubit.dart';
+import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
 import 'package:adivina_el_id/Presentation/screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,6 +26,7 @@ class _IngresoScreenState extends State<IngresoScreen> {
   @override
   Widget build(BuildContext context) {
     final intentos = context.read<AdivinaCubit>();
+    final ranking = context.read<RankingCubit>();
     return MiScaffoldScreen(
       title: 'Descubre el ID',
       backButton: true,
@@ -87,6 +89,9 @@ class _IngresoScreenState extends State<IngresoScreen> {
                       intentos.increaseByFailedTries();
                     } else {
                       intentos.pudoAcertar();
+                      ranking.ingresarPuntuacion(
+                        intentos.state.counter,
+                      );
                     }
                   },
                   child: Text('Adivinar'),

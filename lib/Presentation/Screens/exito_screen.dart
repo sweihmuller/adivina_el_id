@@ -69,7 +69,6 @@ class _ExitoScreenState extends State<ExitoScreen> {
             ),
             ElevatedButton(
               onPressed: () {
-                print(intentosCubit.state.counter);
                 goBackCubit.restartGame(context);
                 intentosCubit.reset();
               },
