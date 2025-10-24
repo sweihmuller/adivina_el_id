@@ -1,5 +1,5 @@
 class Service {
-  String traerDatos() {
-    return '';
+  List traerDatos() {
+    return [];
   }
 }
