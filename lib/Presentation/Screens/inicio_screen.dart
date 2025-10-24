@@ -1,3 +1,4 @@
+import 'package:adivina_el_id/Presentation/Screens/mejores_puntuaciones_screen.dart';
 import 'package:adivina_el_id/Presentation/Screens/nuevo_jugador_screen.dart';
 import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
 import 'package:adivina_el_id/Presentation/screens.dart';
@@ -35,6 +36,22 @@ class InicioScreen extends StatelessWidget {
               }
             },
             child: Text('Iniciar juego'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (builder) =>
+                      MejoresPuntuacionesScreen(),
+                ),
+              );
+            },
+            child: Text('Ver mejores puntuaciones'),
+          ),
+          ElevatedButton(
+            onPressed: () {},
+            child: Text('Ver peores puntuaciones'),
           ),
         ],
       ),
