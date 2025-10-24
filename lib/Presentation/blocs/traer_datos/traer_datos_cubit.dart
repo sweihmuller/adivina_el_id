@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'traer_datos_state.dart';
 
 class TraerDatosCubit extends Cubit<TraerDatosState> {
-  TraerDatosCubit()
+  TraerDatosCubit(Service service)
     : super(TraerDatosState(listaCiudades: []));
 
   void cargarDatos() {
