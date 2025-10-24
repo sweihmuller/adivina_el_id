@@ -7,8 +7,8 @@ class TraerDatosCubit extends Cubit<TraerDatosState> {
   TraerDatosCubit(Service service)
     : super(TraerDatosState(listaCiudades: []));
 
-  void cargarDatos() {
-    final datosCiudad = Service().traerDatos();
+  Future<void> cargarDatos() async {
+    final datosCiudad = await Service().getCiudades(false);
     emit(TraerDatosState(listaCiudades: datosCiudad));
   }
 }
