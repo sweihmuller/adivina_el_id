@@ -1,5 +1,4 @@
-import 'package:adivina_el_id/Presentation/blocs/adivina_bloc/adivina_cubit.dart';
-import 'package:adivina_el_id/Presentation/blocs/go_back_bloc/go_back_bloc_cubit.dart';
+import 'package:adivina_el_id/Presentation/blocs/bloc.dart';
 import 'package:back_button_interceptor/back_button_interceptor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
