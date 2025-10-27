@@ -1,5 +1,4 @@
-import 'package:adivina_el_id/Presentation/blocs/adivina_bloc/adivina_cubit.dart';
-import 'package:adivina_el_id/Presentation/blocs/go_back_bloc/go_back_bloc_cubit.dart';
+import 'package:adivina_el_id/Presentation/blocs/game_bloc/game_bloc.dart';
 import 'package:back_button_interceptor/back_button_interceptor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,7 +12,7 @@ class MiScaffoldScreen extends StatefulWidget {
   });
 
   final Widget body;
-  final String title;
+  final String? title;
   final bool backButton;
 
   @override
@@ -40,25 +39,26 @@ class _MiScaffoldScreenState
     bool stopDefaultButtonEvent,
     RouteInfo info,
   ) {
-    final goBackCubit = context.read<GoBackBlocCubit>();
-    goBackCubit.goBack(context);
-    return true;
+    if (widget.backButton) {
+      context.read<GameBloc>().add(GoBackEvent());
+      return true; // <-- Detiene el comportamiento nativo del botón
+    }
+    return false;
   }
 
   @override
   Widget build(BuildContext context) {
-    final goBackCubit = context.watch<GoBackBlocCubit>();
-    final intentosCubit = context.watch<AdivinaCubit>();
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.title),
+        title: Text(widget.title ?? ''),
         leading: widget.backButton
             ? IconButton(
                 onPressed: () {
-                  goBackCubit.goBack(context);
-                  intentosCubit.reset();
+                  context.read<GameBloc>().add(
+                    GoBackEvent(),
+                  );
                 },
-                icon: Icon(Icons.arrow_back_ios_outlined),
+                icon: Icon(Icons.arrow_downward_sharp),
               )
             : null,
         actions: null,

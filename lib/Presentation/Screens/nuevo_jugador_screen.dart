@@ -1,4 +1,4 @@
-import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
+import 'package:adivina_el_id/Presentation/blocs/game_bloc/game_bloc.dart';
 import 'package:adivina_el_id/Presentation/screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,29 +19,40 @@ class _NuevoJugadorScreenState
         GlobalKey<FormState>();
     final TextEditingController nameSelected =
         TextEditingController();
-    final nombre = context.read<RankingCubit>();
+    final game = context.read<GameBloc>();
     return MiScaffoldScreen(
-      body: Form(
-        key: globalKey,
-        child: Column(
-          children: [
-            TextField(controller: nameSelected),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (builder) => IngresoScreen(),
-                  ),
-                );
-                nombre.nombreElegido(nameSelected.text);
-              },
-              child: Text('Jugar'),
+      title: 'Ingrese su nombre',
+      backButton: true,
+      body: BlocBuilder<GameBloc, GameState>(
+        builder: (context, state) {
+          return Form(
+            key: globalKey,
+            child: Column(
+              children: [
+                TextFormField(
+                  controller: nameSelected,
+                  validator: (value) {
+                    if (value == null || value.isNotEmpty) {
+                      return '';
+                    }
+                  },
+                ),
+
+                ElevatedButton(
+                  onPressed: () {
+                    game.add(
+                      IngresarNombreJugadorEvent(
+                        nameSelected.text,
+                      ),
+                    );
+                  },
+                  child: Text('Jugar'),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
-      title: 'Descubre el ID',
     );
   }
 }

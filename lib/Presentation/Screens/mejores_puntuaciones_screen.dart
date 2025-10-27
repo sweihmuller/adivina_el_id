@@ -1,5 +1,5 @@
 import 'package:adivina_el_id/Presentation/Screens/mi_scaffold_screen.dart';
-import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
+import 'package:adivina_el_id/Presentation/blocs/game_bloc/game_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -8,23 +8,23 @@ class MejoresPuntuacionesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ranking = context.read<RankingCubit>();
     return MiScaffoldScreen(
       title: 'Adivinar el ID',
-      backButton: false,
-      body: BlocBuilder<RankingCubit, RankingState>(
+      backButton: true,
+      body: BlocBuilder<GameBloc, GameState>(
         builder: (context, state) {
-          if (ranking.state.mejorPuntuacion.isEmpty) {
-            return Text('No hay puntuaciones hechas');
+          if (state.mejorPuntuacion.isEmpty) {
+            return Text(
+              'Juega para ver tus mejores puntuaciones',
+            );
           } else {
             return ListView.builder(
-              itemCount:
-                  ranking.state.mejorPuntuacion.length,
+              itemCount: state.mejorPuntuacion.length,
               itemBuilder: (context, index) {
                 return Container(
                   child: ListTile(
                     title: Text(
-                      ranking.state.mejorPuntuacion[index]
+                      state.mejorPuntuacion[index]
                           .toString(),
                     ),
                   ),

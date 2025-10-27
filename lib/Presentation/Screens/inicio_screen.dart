@@ -1,8 +1,5 @@
-import 'package:adivina_el_id/Presentation/Screens/mejores_puntuaciones_screen.dart';
-import 'package:adivina_el_id/Presentation/Screens/nuevo_jugador_screen.dart';
-import 'package:adivina_el_id/Presentation/Screens/peores_puntuaciones_screen.dart';
-import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
-import 'package:adivina_el_id/Presentation/screens.dart';
+import 'package:adivina_el_id/Presentation/Screens/mi_scaffold_screen.dart';
+import 'package:adivina_el_id/Presentation/blocs/game_bloc/game_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,78 +8,34 @@ class InicioScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nombre = context.read<RankingCubit>();
-    return Scaffold(
-      body: Column(
-        children: [
-          Text('Bienvenido'),
-          ElevatedButton(
-            onPressed: () {
-              final hayNombre = context
-                  .read<RankingCubit>();
-              if (!hayNombre.existeNombre()) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (builder) =>
-                        NuevoJugadorScreen(),
-                  ),
-                );
-              } else {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (builder) => IngresoScreen(),
-                  ),
-                );
-              }
-            },
-            child: Text('Iniciar juego'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (builder) =>
-                      MejoresPuntuacionesScreen(),
-                ),
-              );
-            },
-            child: Text('Ver mejores puntuaciones'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (builder) =>
-                      PeoresPuntuacionesScreen(),
-                ),
-              );
-            },
-            child: Text('Ver peores puntuaciones'),
-          ),
-          BlocBuilder<RankingCubit, RankingState>(
-            builder: (context, state) {
-              if (nombre.existeNombre()) {
-                return ElevatedButton(
+    final game = context.read<GameBloc>();
+    return MiScaffoldScreen(
+      title: 'Adivina el ID',
+      backButton: false,
+      body: BlocBuilder<GameBloc, GameState>(
+        builder: (context, state) {
+          return Center(
+            child: Column(
+              children: [
+                ElevatedButton(
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (builder) =>
-                            NuevoJugadorScreen(),
-                      ),
-                    );
+                    game.add(JugarEvent());
                   },
-                  child: Text('Cambiar nombre'),
-                );
-              }
-              return SizedBox.shrink();
-            },
-          ),
-        ],
+                  child: Text('Jugar'),
+                ),
+                if (state.nombre.trim().isNotEmpty)
+                  ElevatedButton(
+                    onPressed: () {
+                      game.add(
+                        IngresarNombreJugadorEvent(""),
+                      );
+                    },
+                    child: Text('Cambiar nombre'),
+                  ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

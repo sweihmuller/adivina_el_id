@@ -1,9 +1,8 @@
 import 'package:adivina_el_id/Model/dummy_cities.dart';
-import 'package:adivina_el_id/Presentation/blocs/adivina_bloc/adivina_cubit.dart';
-import 'package:adivina_el_id/Presentation/blocs/ranking_bloc/ranking_cubit.dart';
-import 'package:adivina_el_id/Presentation/blocs/traer_datos/traer_datos_cubit.dart';
+import 'package:adivina_el_id/Presentation/blocs/game_bloc/game_bloc.dart';
 import 'package:adivina_el_id/Presentation/screens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class IngresoScreen extends StatefulWidget {
@@ -26,22 +25,19 @@ class _IngresoScreenState extends State<IngresoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final intentos = context.read<AdivinaCubit>();
-    final ranking = context.read<RankingCubit>();
-    final cities = context
-        .read<TraerDatosCubit>()
-        .cargarDatos();
+    final GlobalKey<FormState> globalKey =
+        GlobalKey<FormState>();
+    final game = context.read<GameBloc>();
     return MiScaffoldScreen(
       title: 'Descubre el ID',
       backButton: true,
-      body: BlocBuilder<TraerDatosCubit, TraerDatosState>(
+      body: BlocBuilder<GameBloc, GameState>(
         builder: (context, state) {
-          print(state.listaCiudades);
           return Column(
             children: [
               DropdownButton(
                 value: selectedCity,
-                items: state.listaCiudades.map((city) {
+                items: state.ciudades.map((city) {
                   return DropdownMenuItem<String>(
                     value: city['Id'],
                     child: Text(city['Name']),
@@ -53,58 +49,63 @@ class _IngresoScreenState extends State<IngresoScreen> {
                   });
                 },
               ),
-              BlocListener<AdivinaCubit, AdivinaState>(
-                listener: (context, state) {
-                  if (intentos.state.pudoAcertar) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            ExitoScreen(intentos: intentos),
-                      ),
+
+              BlocBuilder<GameBloc, GameState>(
+                builder: (context, state) {
+                  if (state.counter > 0 &&
+                      !state.pudoAcertar) {
+                    return Text(
+                      "Id Ingresado Incorrecto. Ya ha Intentado: ${state.counter} veces",
                     );
                   }
+                  return SizedBox.shrink();
                 },
-                child: BlocBuilder<AdivinaCubit, AdivinaState>(
-                  builder: (context, state) {
-                    if (intentos.state.counter > 0 &&
-                        !intentos.state.pudoAcertar) {
-                      return Text(
-                        "Id Ingresado Incorrecto. Ya ha Intentado: ${intentos.state.counter} veces",
-                      );
-                    }
-                    return SizedBox.shrink();
-                  },
-                ),
               ),
+
               Title(
                 color: Colors.white,
                 child: Text('Ingrese el Id de esa Ciudad'),
               ),
               Form(
+                key: globalKey,
                 child: Column(
                   children: [
-                    TextField(
+                    TextFormField(
                       controller: numberSelected,
+                      decoration: InputDecoration(
+                        label: Text('Ingrese su nombre'),
+                        border: OutlineInputBorder(),
+                      ),
                       keyboardType: TextInputType.number,
+                      inputFormatters: [
+                        FilteringTextInputFormatter
+                            .digitsOnly,
+                      ],
+                      validator: (value) {
+                        if (value == null ||
+                            value.isEmpty) {
+                          return 'El campo no puede estar vacío';
+                        }
+                        return null;
+                      },
                     ),
                     ElevatedButton(
                       onPressed: () {
-                        String numberValue =
-                            numberSelected.text;
-                        if (selectedCity != numberValue) {
-                          intentos.increaseByFailedTries();
-                        } else {
-                          intentos.pudoAcertar();
-                          ranking.ingresarPuntuacion(
-                            intentos.state.counter,
-                          );
-                          ranking.armarRanking(
-                            intentos.state.counter,
+                        if (selectedCity != null &&
+                            numberSelected
+                                .text
+                                .isNotEmpty) {
+                          game.add(
+                            AdivinarEvent(
+                              idCiudadSeleccionada:
+                                  selectedCity!,
+                              valorIngresado:
+                                  numberSelected.text,
+                            ),
                           );
                         }
                       },
-                      child: Text('Adivinar'),
+                      child: const Text('Adivinar'),
                     ),
                   ],
                 ),
